@@ -1,6 +1,6 @@
 # OMZ privacy policy refresh — review and publication gate
 
-Work item: GF-20261211-OMZ-FIREBASE-PRIVACY-POLICY. Scope: privacy site only. No application changes, provider configuration, or store declaration submission. Branch is a review draft and must not be merged or published as-is. Both policy formats contain equivalent text; original HTML shell, URL and site visitor notice retained. Replace draft banner and all internal review qualifiers with confirmed statements and effective date only after approval.
+Work item: GF-20261211-OMZ-FIREBASE-PRIVACY-POLICY. Scope: privacy site only. No application changes, provider configuration, or store declaration submission. Initial review draft superseded by owner-authorised current-release policy publication. This is not approval of public Firebase collection. Both policy formats contain equivalent text; original HTML shell, URL and site visitor notice retained. Current-release text identifies restricted Android Firebase testing and intended rather than available public controls.
 
 ## Evidence and boundaries
 
@@ -39,3 +39,7 @@ Work item: GF-20261211-OMZ-FIREBASE-PRIVACY-POLICY. Scope: privacy site only. No
 ## Validation
 
 The HTML body is rendered from the Markdown using a constrained heading/paragraph/list/link formatter. Verify identical substantive text, headings and destinations; unchanged shell, visitor policy and other files. Static source checks only; no live browser or deployment qualification.
+
+## Current-release publication disposition — 11 December 2026
+
+Owner approved publishing only the website privacy policy. Latest OMZ record omz-20261211-firebase-consent-local-green reports local tests green at caa5b8fabaf64f3a59f7b1798aebeadd8007a4b3; native/device privacy qualification, historical deletion, exact retention and provider arrangements remain open. Current policy dated 11 December 2026 identifies Firebase as internal Android testing and not public, with a contact request route and no automatic historical deletion promise. Remaining publication checks above apply to the future public Firebase release and unresolved provider/legal particulars. This is an incremental current-release disclosure, not a certification of compliance. No app, store or main website changes. Preserve shared history on production promotion.
