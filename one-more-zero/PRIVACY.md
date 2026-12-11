@@ -1,72 +1,119 @@
 # Privacy Policy
 
-**Last updated:** 4 November 2026
+**Last updated:** 11 December 2026
 
-**GraftForge Games** ("we", "our", or "us") operates the **One More Zero** mobile application. This policy explains the use of information by the app and its third-party services. Advertising consent is requested separately where required; using the game is not itself consent to personalised advertising.
+**GraftForge Games** (we, our or us) operates One More Zero and is responsible for the personal information we process for the game. Contact us at [studio@graftforge.games](mailto:studio@graftforge.games).
 
-## 1. Direct Data Collection
+This policy explains what information the game and its service providers use, why they use it, and your choices. It covers Android and iOS. Features depend on your installed version, platform and settings. A feature described here does not mean it is available in every version.
 
-The core game does not require an account, name, email address or precise location. Game progress and settings are stored locally on your device. We do not operate a developer-controlled server storing your individual game saves.
+## 1. Game data and support
 
-If you voluntarily contact support or share a diagnostic export, we use the information you send to respond to your request. Our lawful basis for handling voluntary support correspondence is our legitimate interest in providing support and resolving problems. We may also retain records where needed to meet a legal obligation.
+You do not need to create a GraftForge account or provide your name, email address or precise location to play the core game. Progress and preferences are stored on your device. Where platform cloud saving is enabled, a copy of your game progress may also be stored by your platform provider (see section 4). We do not currently operate a separate GraftForge player-account or game-save database.
 
-## 2. Third-Party Services & Advertising
+If you contact support or choose to send a diagnostic export, we use the information you provide to respond and investigate the problem. We process this information on the basis of our legitimate interest in providing support and maintaining the game, and retain records where necessary for legal obligations or disputes. Please do not send passwords, payment card details or other unnecessary personal information.
 
-One More Zero includes optional rewarded advertisements. The advertising services differ by installed version:
+## 2. Rewarded advertising and consent
 
-- **Versions up to and including 00.01.03:** Google Mobile Ads (**AdMob**) serves rewarded advertisements.
-- **From version 00.01.04:** **Unity LevelPlay** mediates rewarded advertisements, initially through **Unity Ads**. AdMob is not configured as a rewarded-ad serving network in this version.
-- **Consent management from 00.01.04:** Google's **User Messaging Platform (UMP)** continues to display and record applicable advertising consent and privacy choices. Google Mobile Ads SDK components remain bundled for this purpose, although AdMob is no longer the rewarded-ad provider.
+Rewarded advertisements are optional. The advertising and consent services depend on your installed version:
 
-Advertising SDKs and consent services may process device identifiers (such as the Android advertising ID and App Set ID), IP-derived approximate location, ad impressions and interactions, technical performance and error information, and data required for fraud prevention, subject to their own privacy policies and the applicable consent choices. The precise processing depends on the provider, your location and settings. Where consent is legally required for advertising processing, the relevant consent choices are requested separately; providers explain any other applicable lawful bases in their own policies.
+- Earlier Android versions, up to version 00.01.03, use Google AdMob for rewarded advertisements.
+- Version 00.01.04 introduced Unity LevelPlay mediation, initially with Unity Ads, and used Google User Messaging Platform (UMP) for applicable consent choices.
+- Later Android versions use Unity LevelPlay with Unity Ads and InMobi advertising adapters. InMobi Choice (InMobi CMP) manages applicable advertising privacy choices. InMobi's consent management and advertising services are distinct.
+- On iOS, advertising and tracking controls apply only when the corresponding services are enabled in your build. Apple App Tracking Transparency (ATT) is a separate permission from advertising consent. A permission to track does not replace any consent required by law. Declining tracking does not prevent you from playing.
 
-Provider policies:
+Advertising and consent providers may process advertising identifiers, other device or app identifiers, consent records, IP-derived approximate location, ad interactions, technical information and fraud-prevention information. The purpose is to provide and measure ads, manage choices and prevent abuse. Actual processing depends on the installed SDKs, your region and your choices. Where consent is required, we rely on that consent for the relevant processing. Playing the game does not itself signify consent to personalised advertising. Providers explain their own processing and legal bases in their privacy information.
 
-- [Unity's Game Player and App User Privacy Policy](https://unity.com/legal/game-player-and-app-user-privacy-policy)
-- [Google's Privacy Policy](https://policies.google.com/privacy)
+Use the advertising privacy choices in Settings where available, or contact us if you cannot access them. You can also manage device-level advertising and tracking permissions in Android or iOS settings. Withdrawing advertising consent may affect ad availability, but does not prevent ordinary gameplay.
+
+Provider information:
+
+- [Unity Game Player and App User Privacy Policy](https://unity.com/legal/game-player-and-app-user-privacy-policy)
+- [InMobi privacy information](https://advertising.inmobi.com/privacy-policy)
+- [InMobi consent management information](https://choice.inmobi.com/)
+- [Google Privacy Policy](https://policies.google.com/privacy)
 - [How Google uses information from apps using its services](https://policies.google.com/technologies/partner-sites)
+- [Apple Privacy Policy](https://www.apple.com/legal/privacy/)
 
-## 3. In-App Purchases
+## 3. Purchases
 
-Optional purchases are processed through **Google Play Billing**. We do not receive your card or bank account details. The app receives purchase and entitlement information needed to apply and restore purchased features, and reconcile consumable purchases.
+Where in-app purchases are available, Google Play Billing on Android or Apple's App Store (StoreKit) on iOS processes payments. We do not receive your payment card or bank details. The app receives purchase identifiers, transaction or entitlement information and product details needed to deliver purchases, restore eligible purchases, prevent duplicate grants and reconcile consumable purchases.
 
-## 4. Network Communications and Security
+We use the necessary information to provide the purchase you requested, protect against fraud and fulfil applicable legal obligations. The platform provider handles payments, refunds and its own records under its terms and privacy policy. Store purchases and their records are separate from optional analytics choices.
 
-The app contacts an external trusted-time service (timeapi.io) over HTTPS to validate offline progress. The time service can receive your IP address and standard network-request information, but the request does not include your game save or account information. Advertising and billing SDKs communicate with their own providers under the security practices described in their respective policies.
+## 4. Platform accounts, cloud saves and achievements
 
-Advertising, billing, consent and trusted-time providers may process information outside the UK. Where international transfers occur, the relevant provider's privacy information explains its handling of those transfers and any safeguards. Contact us if you need help locating that information.
+Where enabled, Google Play Games on Android or Apple Game Center on iOS can provide platform sign-in and achievement reporting. The app may receive a platform player identifier and account or sign-in status and send achievement identifiers and progress to the selected platform.
 
-## 5. Children's Privacy
+Where cloud saving is enabled, Google Play Games Saved Games or Apple's iCloud/CloudKit may store game checkpoints and recovery copies under your platform account. Checkpoints can contain your game progress, time-accounting information, settings, achievements and purchase or entitlement evidence necessary for recovery. These services are used to preserve progress and support restoration. They are not the same as Firebase telemetry.
 
-One More Zero is intended for people aged **13 and over** and is not directed at children under 13. Age-related privacy obligations and Google Play target-audience requirements are reviewed as part of each release.
+We process necessary platform information to provide the optional service you request and protect save and purchase integrity. You can manage sign-in and cloud data using the applicable game and platform controls. Not all platforms or versions support every feature. Deleting local app data may not remove platform cloud copies or achievements.
 
-## 6. Managing Advertising and Privacy Choices
+See [Google Privacy Policy](https://policies.google.com/privacy), [Apple Privacy Policy](https://www.apple.com/legal/privacy/) and [Game Center & Privacy](https://www.apple.com/legal/privacy/data/en/game-center/).
 
-Where applicable, the game presents an advertising consent message and provides **Settings → Privacy Choices** when the consent platform says a privacy-options entry point is required. You may review or withdraw choices using that form. Its availability depends on the published consent message and the consent provider's service.
+## 5. Time validation and network services
 
-In version 00.01.04, Google UMP manages the form while Unity LevelPlay handles rewarded ads. The app checks the consent provider's ad-request eligibility before initializing LevelPlay. A recorded consent response does **not** necessarily mean you opted into personalised advertising; the consent platform retains the underlying choices. Declining consent does not prevent normal gameplay but may affect advertising availability.
+The game uses elapsed time and trusted UTC information to calculate eligible offline progress. Depending on the installed version, Android uses Google Play services TrustedTime and may fall back to timeapi.io. Older versions contact timeapi.io directly. On platforms without the Google service, the external time provider may be timeapi.io. TimeAPI receives normal network information, such as your IP address, when the app requests time. The app does not include your game save or platform account identifier in its TimeAPI request.
 
-You can also manage your device's advertising identifier and related settings in Android. Those device settings are not always a substitute for managing consent choices in the app. If the in-app privacy form is unavailable, contact us using the address below.
+We use time validation to maintain fair and reliable progression. We rely on our legitimate interest in maintaining fair and reliable game progression for necessary time validation. Google Play services and other external services handle their own network processing.
 
-## 7. Analytics, Diagnostics & Crash Reporting
+## 6. Optional Firebase analytics and diagnostics
 
-The app does not currently use a separate developer-controlled analytics or crash-reporting service. Integrated advertising, billing and platform services may process their own diagnostic, performance, usage and anti-fraud information.
+As of 11 December 2026, the Firebase telemetry services described below are being evaluated in restricted Android test builds. They are not enabled in public builds. Firebase telemetry is not currently being rolled out on iOS. We will update this policy before enabling these services in public builds.
 
-## 8. Data Retention and Deletion
+Google provides Firebase and Google Analytics for Firebase. Where enabled in a test build, these services can process:
 
-Locally stored game progress remains on your device until cleared through application functionality, app storage settings or uninstall, subject to any device backup behaviour. Support emails and diagnostic exports sent to us are held for as long as reasonably needed to respond and resolve the issue, or longer where necessary for legal obligations or disputes; we do not set a universal fixed retention period for all enquiries. Third-party providers apply their own retention and deletion practices. Contact us if you need assistance identifying the relevant provider.
+- **Usage analytics (Firebase Analytics):** app-instance identifiers, sessions, app starts, usage and engagement events, app version, device and operating-system information, language, IP-derived approximate geography and automatic events such as eligible purchase events. We use these to understand how the game is used and improve it. Automatic events may be generated by the SDK even without a custom game event.
+- **Crash reporting (Firebase Crashlytics):** crash and error information, stack traces, crash or installation identifiers, device and app characteristics, and diagnostic information about the circumstances of a failure. We use these to identify and fix problems.
+- **Performance reporting (Firebase Performance Monitoring):** app startup and rendering measurements, network request timing, response status, URL patterns, device and app characteristics, installation identifiers and IP-associated information. We use these to find performance problems.
 
-## 9. Your Privacy Rights
+This data may identify an app installation and is not necessarily anonymous. We do not require your real name or email address for telemetry. The intended telemetry design does not use GPS, precise location, raw game saves or purchase receipts as analytics or diagnostic payloads. The Android test configuration disables Analytics advertising-ID collection and defaults advertising-related Analytics permissions to denied. These settings do not disable the separate advertising SDKs.
 
-Depending on where you live, you may have rights to access, correct, erase, restrict or object to processing of your personal data, and to withdraw consent where applicable. Contact us at the address below to exercise these rights. The app has no developer-run user-account database. We can help direct requests concerning third-party advertising or billing data to the relevant provider.
+For future public builds, we intend to rely on consent for optional analytics, crash reporting and performance reporting. Firebase also uses technical service data to operate and secure its services. Turning off optional telemetry is not a promise that every necessary SDK or network operation stops.
 
-If you have concerns about how your personal data is handled, you can also complain to the UK [Information Commissioner's Office (ICO)](https://ico.org.uk/make-a-complaint/).
+See [Firebase privacy and security](https://firebase.google.com/support/privacy), [Analytics data collection](https://support.google.com/firebase/answer/6318039?hl=en) and [Google Privacy Policy](https://policies.google.com/privacy).
 
-## 10. Changes to This Policy
+## 7. Your telemetry choices
 
-We may update this policy as the game and its third-party services change. Updates are posted here with the revised date.
+Our planned public implementation will provide separate choices for usage analytics, crash reporting and performance reporting, with optional collection off until you choose to enable it. These choices will be independent of advertising consent and ordinary gameplay. These controls are not yet available in public builds.
 
-## 11. Contact
+Restricted Android test builds may use automatic collection while we evaluate the services. Test participants can contact us to exercise their privacy rights or ask about collection. Declining or withdrawing consent does not undo processing that was lawful before withdrawal and does not itself delete previously uploaded data.
+
+## 8. Retention and deletion
+
+Local game data remains on your device until you reset or remove it, subject to platform backup behaviour. Cloud copies and purchase records are managed separately. We retain support correspondence and diagnostic exports only as long as reasonably needed for support, security or legal obligations.
+
+For Firebase services, Google describes the following retention arrangements:
+
+- Analytics: user-level and event-level data retention depends on the Analytics property setting; aggregate reports can be retained separately. See [Analytics data retention](https://support.google.com/analytics/answer/7667196?hl=en).
+- Crashlytics: Google retains crash traces, minidumps and associated identifiers for 90 days before starting removal from live and backup systems.
+- Performance Monitoring: Google retains IP-associated events for 30 days, and installation-associated or de-identified performance data for 60 days before starting removal from live and backup systems.
+
+Before public Firebase rollout, we will disclose the applicable Analytics retention period and available deletion controls.
+
+You can contact [studio@graftforge.games](mailto:studio@graftforge.games) to request access to or deletion of personal information. We may need enough information to verify your request and find the relevant records. Do not send passwords or payment details. We will explain the available deletion route, any information we cannot identify or remove and any legally required retention.
+
+Stopping future telemetry, resetting local Analytics data and deleting historical data held by Google are different actions. Resetting local data or uninstalling the app does not by itself delete all previously uploaded information. Where an installation-deletion request is supported and submitted, Google documents removal of information linked to that Firebase installation ID in applicable services within 180 days. Historical Analytics deletion requires a separate request using a supported identifier. A request may not identify earlier installations after a reset or reinstall. We do not promise immediate removal of all records or automatic deletion across installations. Genuinely anonymous statistics that cannot be linked to you may remain.
+
+There is currently no automatic in-app historical telemetry deletion service. Contact us to request deletion. A request concerning optional telemetry is separate from a request to delete game saves, achievements, platform accounts or purchase records.
+
+See [Firebase installation deletion](https://firebase.google.com/docs/projects/manage-installations) and [Analytics user deletion information](https://support.google.com/analytics/answer/9283607?hl=en).
+
+## 9. Recipients and international transfers
+
+Information may be handled by the providers described above for their respective services: Google, Unity, InMobi, Apple and TimeAPI, depending on the version and features you use. We receive the information required to support the game, manage purchases, and, where enabled, view analytics and diagnostic reports. We do not receive your payment card details from the app stores.
+
+Providers may process information outside the UK, including in countries with different data protection laws. Where UK or other applicable transfer rules require safeguards, we must ensure the appropriate transfer mechanism applies. Provider privacy and contractual information describes the available safeguards. Contact us for details about transfers or a copy of applicable safeguards.
+
+## 10. Children and young players
+
+One More Zero is intended for players aged 13 and over and is not directed at children under 13. Age-related privacy requirements differ by country. We aim to keep optional information collection separate from gameplay and respect applicable age and consent requirements. If you are a parent or guardian and believe a child's personal information has been processed inappropriately, contact us.
+
+## 11. Your rights and contact
+
+Depending on where you live, you may have rights to access, correct, erase, restrict or object to processing of your personal information, receive a portable copy where applicable, and withdraw consent. Contact GraftForge Games at [studio@graftforge.games](mailto:studio@graftforge.games). We will consider your request under applicable law and help you identify the appropriate provider where it concerns their records.
+
+You can also complain to the UK [Information Commissioner's Office (ICO)](https://ico.org.uk/make-a-complaint/) or your local data protection authority.
+
+We may update this policy as the game and its services change. Updates are posted here with the revised date.
 
 **GraftForge Games** — [studio@graftforge.games](mailto:studio@graftforge.games)
-
