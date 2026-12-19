@@ -1,0 +1,140 @@
+name: Promote privacy staging and publish
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: production-privacy-release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'GraftForge/GraftForge_Privacy-Policy' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      revision: ${{ steps.revision.outputs.sha }}
+    steps:
+      - name: Checkout privacy staging main
+        uses: actions/checkout@v4
+        with:
+          repository: GraftJ80/GraftForge-Privacy-Policy-Staging
+          ref: main
+          token: ${{ secrets.STAGING_READ_TOKEN }}
+          persist-credentials: false
+
+      - name: Record exact source revision
+        id: revision
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Validate and package static privacy site
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(cat CNAME)" = privacy.graftforge.games
+          grep -Fq 'href="/one-more-zero/"' index.html
+          grep -Fq 'href="/website/"' index.html
+          grep -Fq 'href="#data-deletion"' one-more-zero/index.html
+          grep -Fq 'id="data-deletion"' one-more-zero/index.html
+          files=(
+            CNAME index.html favicon.svg
+            one-more-zero/index.html one-more-zero/PRIVACY.md
+            website/index.html
+            brand/gf_emblem_small_optical.svg
+            brand/gf_horizontal_flat_dark.svg
+            brand/gf_horizontal_metal.svg
+            fonts/DMMono-Medium.ttf fonts/DMMono-Regular.ttf
+            fonts/DMMono-OFL.txt fonts/Manrope-variable.ttf fonts/Manrope-OFL.txt
+          )
+          mkdir dist
+          for file in "${files[@]}"; do
+            test -s "$file"
+            test ! -L "$file"
+            install -D -m 644 "$file" "dist/$file"
+            cmp "$file" "dist/$file"
+          done
+          for page in index.html one-more-zero/index.html website/index.html; do
+            grep -Fqi '<!doctype html>' "dist/$page"
+            grep -Fq '</html>' "dist/$page"
+          done
+          test "$(find dist -type f | wc -l)" -eq "${#files[@]}"
+
+      - name: Upload verified privacy site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  publish:
+    needs: build
+    if: github.repository == 'GraftForge/GraftForge_Privacy-Policy' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout production main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          path: production
+
+      - name: Checkout exact validated revision
+        uses: actions/checkout@v4
+        with:
+          repository: GraftJ80/GraftForge-Privacy-Policy-Staging
+          ref: ${{ needs.build.outputs.revision }}
+          token: ${{ secrets.STAGING_READ_TOKEN }}
+          fetch-depth: 0
+          persist-credentials: false
+          path: staging
+
+      - name: Promote without overwriting history
+        working-directory: production
+        env:
+          RELEASE_SHA: ${{ needs.build.outputs.revision }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch ../staging HEAD
+          test "$(git rev-parse FETCH_HEAD)" = "$RELEASE_SHA"
+          git merge-base --is-ancestor HEAD "$RELEASE_SHA"
+          # Workflow changes must be reviewed and installed manually in production.
+          git diff --exit-code HEAD "$RELEASE_SHA" -- .github/workflows
+          git push origin "$RELEASE_SHA:refs/heads/main"
+          echo "Promoted privacy source revision: $RELEASE_SHA" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Publish verified artifact
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Verify all live privacy pages
+        shell: bash
+        env:
+          RELEASE_SHA: ${{ needs.build.outputs.revision }}
+        run: |
+          set -euo pipefail
+          for route in / /one-more-zero/ /website/; do
+            expected="staging${route}index.html"
+            matched=false
+            for attempt in $(seq 1 12); do
+              if curl --fail --silent --show-error --location --max-time 20 --proto '=https' --proto-redir '=https' "https://privacy.graftforge.games${route}?revision=$RELEASE_SHA" -o "$RUNNER_TEMP/live-privacy.html" &&
+                 cmp -s "$expected" "$RUNNER_TEMP/live-privacy.html"; then
+                matched=true
+                break
+              fi
+              if [[ "$attempt" != 12 ]]; then sleep 10; fi
+            done
+            if [[ "$matched" != true ]]; then
+              echo "Pages deployment completed, but $route does not match the approved source. Check the live deployment and routing." >&2
+              exit 1
+            fi
+            echo "Verified live privacy page: $route" >> "$GITHUB_STEP_SUMMARY"
+          done
